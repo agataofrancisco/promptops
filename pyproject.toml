@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools==80.9.0", "wheel==0.46.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "promptops"
+version = "0.1.0"
+description = "PromptOps: prompts versionados, imutaveis, com gates de nao-regressao e A/B online."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi==0.165.0",
+    "uvicorn==0.54.0",
+    "pydantic==2.14.4",
+    "pydantic-settings==2.16.3",
+    "sqlalchemy==2.1.9",
+    "alembic==1.20.1",
+    "jinja2==3.1.6",
+    "pyyaml==6.0.4",
+    "regressionguard @ git+https://github.com/agataofrancisco/regressionguard@9a38ef51c26b2b36885e1681f37e77e059e4f3f2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==9.2.0",
+    "httpx==0.28.1",
+    "ruff==0.17.6",
+    "pgserver==0.1.4",
+    "psycopg[binary]==3.3.9",
+]
+
+[project.scripts]
+promptops = "promptops.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "src"]
+markers = [
+    "postgres: testes que precisam de PostgreSQL real (pgserver)",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests", "targets"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]

@@ -42,6 +42,9 @@ Usa o `regressionguard.compare` da biblioteca: a promoção chama `compare(basel
 
 ## Risks / Trade-offs
 
+### D9 — Identidade e autorização inicial
+`/health` é público e não expõe informação sensível. Na fundação demo, os únicos tokens Bearer aceites são configurados no servidor; tenant, utilizador e role não são aceites em headers do pedido. Cada token mapeia para um principal demo fixo (`user_id`, `tenant_id`, `role`). Existem apenas as roles `viewer` e `maintainer`; quando forem criadas rotas mutáveis de aliases, só `maintainer` as poderá executar. `DEMO_MODE=false` falha fechado: ainda não existe fornecedor de identidade para produção. Esta fundação não afirma isolamento real entre tenants além do principal demo configurado e das dependências de autorização que futuras rotas deverão usar.
+
 - [Settings diferentes tornam a comparação injusta] → Recusa por omissão (`unfair_comparison`).
 - [Testes A/B com pouco tráfego numa demo] → Simulação com utilizadores sintéticos claramente rotulada.
 - [Atribuição persistida cresce com os utilizadores] → É aceitável. Limpa-se no fim da experiência.

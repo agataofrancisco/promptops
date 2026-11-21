@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+build/
+dist/
+
+# Node
+node_modules/
+frontend/dist/
+
+# Dados de execucao (SQLite de demo, pgserver, relatorios)
+*.sqlite
+*.sqlite3
+*.db
+data/
+pgdata/
+pgserver-data/
+runs/
+.ci-sim/
+
+# Segredos: nunca versionados
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Editores
+.vscode/
+.idea/
