@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["intent", "order_id", "status"],
+  "properties": {
+    "intent": {"const": "order_status"},
+    "order_id": {"type": "string", "pattern": "^[A-Z]{2}-[0-9]{4}$"},
+    "status": {"type": "string", "enum": ["processing", "shipped", "delivered", "cancelled"]}
+  }
+}

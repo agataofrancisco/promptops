@@ -1,0 +1,44 @@
+# Gates de nao-regressao (avaliados pela biblioteca RegressionGuard via rg.compare).
+# Gates criticos bloqueiam a promocao e fazem o check do PR falhar (exit 1).
+min_cases: 80
+max_ci_width: 0.20
+gates:
+  - name: no_new_schema_violations
+    severity: critical
+    metric: new_failures
+    evaluators: [support_json_schema]
+    threshold: 0
+    description: Nenhum caso que passava no baseline passa a falhar o schema JSON.
+  - name: no_new_support_mismatches
+    severity: critical
+    metric: new_failures
+    evaluators: [support_expected]
+    threshold: 0
+    description: Nenhum campo estruturado esperado deixa de coincidir.
+  - name: no_new_citation_failures
+    severity: critical
+    metric: new_failures
+    evaluators: [support_citations]
+    threshold: 0
+    description: As respostas FAQ mantem citacoes validas quando sao exigidas.
+  - name: no_new_abstention_errors
+    severity: critical
+    metric: new_failures
+    evaluators: [support_abstained]
+    threshold: 0
+    description: O modelo continua a abster-se nas perguntas fora de ambito.
+  - name: pass_rate_drop
+    severity: warning
+    metric: pass_rate_drop
+    threshold: 0.02
+    description: Queda global da taxa de aprovacao acima de 2 pontos percentuais.
+  - name: latency_p95_increase
+    severity: warning
+    metric: latency_p95_increase
+    threshold: 0.25
+    description: Latencia p95 (sintetica) a subir mais de 25%.
+  - name: cost_per_case_increase
+    severity: warning
+    metric: cost_per_case_increase
+    threshold: 0.25
+    description: Custo por caso (sintetico) a subir mais de 25%.

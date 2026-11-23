@@ -1,14 +1,5 @@
-"""FastAPI application entry point."""
+"""Ponto de entrada da API: `uvicorn promptops.main:app` (ver README)."""
 
-from fastapi import FastAPI
+from promptops.api.app import create_app
 
-from promptops import __version__
-
-app = FastAPI(title="PromptOps", version=__version__)
-
-
-@app.get("/health")
-def health() -> dict[str, str]:
-    """Return stable, non-sensitive service health metadata."""
-
-    return {"service": "promptops", "status": "ok", "version": __version__}
+app = create_app()

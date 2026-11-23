@@ -1,0 +1,23 @@
+name: support_assistant
+task: support_app
+model: synthetic-mock-1
+settings:
+  temperature: 0
+  max_tokens: 300
+variables:
+  - name: intent
+    type: string
+    required: true
+  - name: customer_message
+    type: string
+    required: true
+  - name: order_status
+    type: string
+    required: false
+template: |
+  Es o assistente de apoio de uma loja online fictícia.
+  Responde apenas com JSON {"intent", "order_id", "status"} quando a mensagem pedir o estado de uma encomenda.
+  Cita sempre a fonte da FAQ com [FAQ:<fonte>] quando respondes a perguntas gerais.
+  Intencao: {{ intent }}
+  Mensagem do cliente: {{ customer_message }}
+  {% if order_status %}Estado no sistema: {{ order_status }}{% endif %}

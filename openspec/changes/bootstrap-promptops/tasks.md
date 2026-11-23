@@ -2,10 +2,10 @@
 
 ## 0. Fundações
 
-- [ ] 0.1 Criar a estrutura `src/promptops/`, `tests/`, `frontend/`, `docs/learn/`, `targets/support_app/`, `prompts/`; verificar com `git status`
-- [ ] 0.2 Confirmar e fixar versões em `pyproject.toml` (FastAPI, Pydantic v2, SQLAlchemy, httpx, pytest, Ruff, Jinja2, `regressionguard` por versão Git fixada); `Settings`, `.env.example`, `/health`, autenticação demo com papéis; verificar que `ruff check` e `pytest` passam
-- [ ] 0.3 Escrever `docs/learn/00-visao-geral.md` com o diagrama do pipeline; verificar que corresponde aos módulos
-- [ ] 0.4 Criar a app de demonstração `targets/support_app` (extracção de encomendas + FAQ) com mock determinístico e um dataset de ≥80 exemplos; verificar que a avaliação base corre com a biblioteca `regressionguard`
+- [x] 0.1 Criar a estrutura `src/promptops/`, `tests/`, `frontend/`, `docs/learn/`, `targets/support_app/`, `prompts/`; verificar com `git status`
+- [x] 0.2 Confirmar e fixar versões em `pyproject.toml` (FastAPI, Pydantic v2, SQLAlchemy, httpx, pytest, Ruff, Jinja2, `regressionguard` por versão Git fixada); `Settings`, `.env.example`, `/health`, autenticação demo com papéis; verificar que `ruff check` e `pytest` passam
+- [x] 0.3 Escrever `docs/learn/00-visao-geral.md` com o diagrama do pipeline; verificar que corresponde aos módulos
+- [x] 0.4 Criar a app de demonstração `targets/support_app` (extracção de encomendas + FAQ) com mock determinístico e um dataset de ≥80 exemplos; verificar que a avaliação base corre com a biblioteca `regressionguard`
 
 
 ## 1. Registo
