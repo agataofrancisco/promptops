@@ -41,11 +41,10 @@ def wilson(successes: int, n: int, confidence: float = 0.95) -> Interval:
     denom = 1.0 + z * z / n
     centre = (p + z * z / (2 * n)) / denom
     half = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / denom
-    return Interval(
-        estimate=p,
-        low=max(0.0, centre - half),
-        high=min(1.0, centre + half),
-    )
+    # Nos extremos o intervalo fica exatamente em 0 ou 1 (sem erro de virgula flutuante).
+    low = 0.0 if successes == 0 else max(0.0, centre - half)
+    high = 1.0 if successes == n else min(1.0, centre + half)
+    return Interval(estimate=p, low=low, high=high)
 
 
 def newcombe_difference(

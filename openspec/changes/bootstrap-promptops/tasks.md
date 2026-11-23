@@ -17,10 +17,10 @@
 
 ## 2. Experiências
 
-- [ ] 2.1 Implementar a experiência offline congelada (mesmo dataset/modelo/settings, `unfair_comparison`) via biblioteca `regressionguard`; verificar com teste
-- [ ] 2.2 Implementar a atribuição por hash com persistência, exposições idempotentes, consentimento e kill switch; verificar com testes de estabilidade, distribuição 10/90 sobre 10 000 sintéticos, duplicado e stop
-- [ ] 2.3 Implementar os resultados com IC (Wilson/Newcombe, bootstrap), MDE e `insufficient_sample_size`; verificar com testes sobre dados com efeito conhecido e com amostra pequena
-- [ ] 2.4 Escrever `docs/learn/04` e `05`; verificar com a simulação sintética
+- [x] 2.1 Implementar a experiência offline congelada (mesmo dataset/modelo/settings, `unfair_comparison`) via biblioteca `regressionguard`; verificar com teste
+- [x] 2.2 Implementar a atribuição por hash com persistência, exposições idempotentes, consentimento e kill switch; verificar com testes de estabilidade, distribuição 10/90 sobre 10 000 sintéticos, duplicado e stop
+- [x] 2.3 Implementar os resultados com IC (Wilson/Newcombe, bootstrap), MDE e `insufficient_sample_size`; verificar com testes sobre dados com efeito conhecido e com amostra pequena
+- [x] 2.4 Escrever `docs/learn/04` e `05`; verificar com a simulação sintética
 
 ## 3. Gates, CI e painel
 

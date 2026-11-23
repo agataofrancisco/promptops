@@ -218,7 +218,7 @@ class ExperimentService:
 
     # ----- online ----------------------------------------------------------------------
     def assign(
-        self, actor: Principal, experiment: ExperimentRow, user_id: str
+        self, actor: Principal, experiment: ExperimentRow, user_id: str, *, commit: bool = True
     ) -> tuple[int, PromptVersionRow]:
         self._own(actor, experiment)
         if experiment.kind != "online":
@@ -251,7 +251,7 @@ class ExperimentService:
             )
         )
         try:
-            self.session.commit()
+            self._persist(commit)
         except IntegrityError:
             self.session.rollback()  # outra requisicao atribuiu primeiro: reler
             again = self.session.scalar(
@@ -305,6 +305,7 @@ class ExperimentService:
         latency_ms: float,
         cost_usd: float,
         feedback: str | None,
+        commit: bool = True,
     ) -> dict[str, Any]:
         self._own(actor, experiment)
         if feedback is not None and feedback not in FEEDBACK_VALUES:
@@ -315,7 +316,7 @@ class ExperimentService:
         key = idempotency_key or self._derived_key(experiment.id, user_id, request_id)
         if self.session.scalar(select(ExposureRow.id).where(ExposureRow.idempotency_key == key)):
             return {"counted": False, "reason": "duplicate", "idempotency_key": key}
-        index, _version = self.assign(actor, experiment, user_id)
+        index, _version = self.assign(actor, experiment, user_id, commit=commit)
         if feedback is None:
             feedback_status, stored = "none", None
         elif self.has_consent(actor.tenant_id, user_id.strip()):
@@ -337,11 +338,18 @@ class ExperimentService:
             )
         )
         try:
-            self.session.commit()
+            self._persist(commit)
         except IntegrityError:
             self.session.rollback()
             return {"counted": False, "reason": "duplicate", "idempotency_key": key}
         return {"counted": True, "variant_index": index, "feedback_status": feedback_status}
+
+    def _persist(self, commit: bool) -> None:
+        """Commit por pedido (API); flush em lote (simulacao). Violacoes de unicidade sobem."""
+        if commit:
+            self.session.commit()
+        else:
+            self.session.flush()
 
     def stop(self, actor: Principal, experiment: ExperimentRow) -> ExperimentRow:
         """Kill switch: as resolucoes seguintes devolvem so o controlo."""

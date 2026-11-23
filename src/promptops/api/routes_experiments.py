@@ -4,7 +4,8 @@ from __future__ import annotations
 
 from typing import Annotated, Any
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Query
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from promptops.api.app import get_env, get_session
@@ -40,6 +41,18 @@ def _load(session: Session, actor: Principal, experiment_id: int) -> ExperimentR
     if row is None or row.tenant_id != actor.tenant_id:
         raise not_found("experiencia")
     return row
+
+
+@router.get("")
+def list_experiments(
+    actor: Viewer,
+    session: DbSession,
+    prompt_id: Annotated[int | None, Query(ge=1)] = None,
+) -> list[dict[str, Any]]:
+    stmt = select(ExperimentRow).where(ExperimentRow.tenant_id == actor.tenant_id)
+    if prompt_id is not None:
+        stmt = stmt.where(ExperimentRow.prompt_id == prompt_id)
+    return [_experiment_json(row) for row in session.scalars(stmt.order_by(ExperimentRow.id))]
 
 
 @router.post("", status_code=201)
