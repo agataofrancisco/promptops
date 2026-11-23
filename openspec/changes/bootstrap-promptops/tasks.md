@@ -10,10 +10,10 @@
 
 ## 1. Registo
 
-- [ ] 1.1 Criar modelos e migrações (prompts, versions, aliases, datasets, experiments, assignments, exposures, evaluation_runs, audit_events) com imutabilidade e `lock_version`; verificar com testes de 409 por versão imutável e alias concorrente
-- [ ] 1.2 Implementar o render Jinja2 sandboxed com variáveis tipadas e a detecção de PII no template; verificar com testes de `missing_variable` e `pii_detected`
-- [ ] 1.3 Implementar `POST /prompts`, `POST /prompts/{id}/versions`, `PUT .../aliases/{name}` e `GET .../resolve` com tenants e papéis, auditoria e exportação YAML/JSON; verificar com testes de 404 cross-tenant e exportação
-- [ ] 1.4 Escrever `docs/learn/01` a `03`; verificar os exemplos com testes
+- [x] 1.1 Criar modelos e migrações (prompts, versions, aliases, datasets, experiments, assignments, exposures, evaluation_runs, audit_events) com imutabilidade e `lock_version`; verificar com testes de 409 por versão imutável e alias concorrente
+- [x] 1.2 Implementar o render Jinja2 sandboxed com variáveis tipadas e a detecção de PII no template; verificar com testes de `missing_variable` e `pii_detected`
+- [x] 1.3 Implementar `POST /prompts`, `POST /prompts/{id}/versions`, `PUT .../aliases/{name}` e `GET .../resolve` com tenants e papéis, auditoria e exportação YAML/JSON; verificar com testes de 404 cross-tenant e exportação
+- [x] 1.4 Escrever `docs/learn/01` a `03`; verificar os exemplos com testes
 
 ## 2. Experiências
 
