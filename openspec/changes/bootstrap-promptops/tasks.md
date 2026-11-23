@@ -33,7 +33,7 @@
 
 - [ ] 4.1 Dockerfile, `docker-compose.yml` (marcado como não testado localmente) e CI (Ruff, pytest, experiência em mock, build do frontend); verificar a validade do workflow
 - [ ] 4.2 `README.md`, `docs/architecture.md`, `docs/decisions.md` e `docs/case-study.md`; verificar que os comandos correm
-- [ ] 4.3 `docs/learn/08-perguntas-de-entrevista.md` (≥25); verificar a consistência com o código
+- [x] 4.3 `docs/learn/08-perguntas-de-entrevista.md` (≥25); verificar a consistência com o código
 - [ ] 4.4 Revisão de segurança independente (tenants, aliases, PII em templates, segredos no CI); verificar que os achados estão resolvidos ou documentados
 
 ## Workflow follow-up
