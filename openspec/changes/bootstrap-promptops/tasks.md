@@ -27,7 +27,7 @@
 - [ ] 3.1 Implementar a promoção condicionada a gates e o rollback com auditoria; verificar com testes de promoção bloqueada, aceite e rollback
 - [ ] 3.2 Criar o formato `prompts/*.yaml` e `.github/workflows/promptops.yml` (diff → versões candidatas → compare mock → check); verificar com um PR de exemplo mau bloqueado e um bom aprovado, documentados com output real
 - [ ] 3.3 Implementar o painel (editor com variáveis, diff de versões, matriz de resultados, custos/latências, vencedores ou aviso, rollback, timeline de versões); verificar no browser
-- [ ] 3.4 Escrever `docs/learn/06` e `07` e documentar a integração opcional com Langfuse; verificar a consistência
+- [x] 3.4 Escrever `docs/learn/06` e `07` e documentar a integração opcional com Langfuse; verificar a consistência
 
 ## 4. Entrega
 
