@@ -19,7 +19,9 @@ python -m venv .venv
 
 ## Configuração (variáveis de ambiente)
 
-Não são lidos ficheiros `.env` no repositório. Todas as variáveis usam o prefixo `PROMPTOPS_`.
+As definições são lidas do ambiente e do ficheiro `.env` local (não versionado). Todas as variáveis
+usam o prefixo `PROMPTOPS_`. Para começar, copia `.env.example` para `.env` e substitui os dois
+tokens por valores diferentes adequados à tua máquina.
 
 | Variável | Omissão | Descrição |
 |---|---|---|
@@ -39,3 +41,37 @@ Não existe fornecedor de identidade para produção (ver `docs/architecture.md`
 ```bash
 curl http://127.0.0.1:8000/health
 ```
+
+## Arranque local
+
+Ativa a autenticação demo com os dois tokens do `.env` antes de iniciar a API. Sem
+`PROMPTOPS_DEMO_MODE=true` a API falha fechado com `503`; os tokens demo servem apenas para
+desenvolvimento local.
+
+```powershell
+python -m promptops.cli serve --port 8000
+```
+
+Em outro terminal, importe a demo inicial (prompt, dataset e alias `production`) e inicie o painel:
+
+```powershell
+python -m promptops.cli seed-demo
+cd frontend
+npm ci
+npm run dev
+```
+
+O painel abre em `http://localhost:15273` e encaminha `/api` para a API em `127.0.0.1:18080`.
+Para usar a porta 8000 do exemplo, inicie o frontend com `PROMPTOPS_API_URL=http://127.0.0.1:8000`
+no ambiente antes de `npm run dev`. O backend aceita o token Bearer no campo de token demo. Os
+comandos acima documentam o arranque; a verificação do stack completo continua pendente no
+OpenSpec.
+
+## Documentação do projeto
+
+- [Arquitetura](docs/architecture.md): módulos, dados e limites de execução.
+- [Decisões](docs/decisions.md): escolhas de versionamento, avaliação, estatística e autenticação.
+- [Estudo de caso](docs/case-study.md): fluxo demonstrável, evidência sintética e medições ainda
+  necessárias.
+- [Tarefas OpenSpec](openspec/changes/bootstrap-promptops/tasks.md): estado de implementação e
+  validação.
