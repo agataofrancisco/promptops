@@ -32,3 +32,4 @@ runs/
 # Editores
 .vscode/
 .idea/
+.ci/
