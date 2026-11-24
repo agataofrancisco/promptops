@@ -67,6 +67,25 @@ no ambiente antes de `npm run dev`. O backend aceita o token Bearer no campo de 
 comandos acima documentam o arranque; a verificação do stack completo continua pendente no
 OpenSpec.
 
+## Arranque com Docker Compose
+
+O Compose sobe a API com SQLite persistente e o painel Nginx, que encaminha `/api` para a API
+na mesma origem. É um demo local: os tokens predefinidos são públicos e não servem para uma
+instância exposta. Define `PROMPTOPS_DEMO_VIEWER_TOKEN` e `PROMPTOPS_DEMO_MAINTAINER_TOKEN` no
+ambiente para substituir os valores locais.
+
+```powershell
+docker compose config
+docker compose up --build
+docker compose exec api python -m promptops.cli seed-demo
+```
+
+Painel: `http://localhost:15273`. API e OpenAPI: `http://localhost:18080/health` e
+`http://localhost:18080/docs`. No campo de token, usa `promptops-maintainer-demo-only` para
+alterar prompts ou `promptops-viewer-demo-only` para leitura, salvo se definiste outros tokens.
+Os dados ficam no volume `promptops-data`. O Compose está declarado como demo e ainda não foi
+validado por um arranque completo dos containers neste ambiente.
+
 ## Documentação do projeto
 
 - [Arquitetura](docs/architecture.md): módulos, dados e limites de execução.

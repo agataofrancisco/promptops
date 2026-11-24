@@ -1,0 +1,38 @@
+# Demo local. Os tokens predefinidos abaixo são públicos e nunca devem ser usados fora do demo.
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      PROMPTOPS_DATABASE_URL: sqlite:////data/promptops.sqlite3
+      PROMPTOPS_GATES_PATH: /app/config/gates.yaml
+      PROMPTOPS_REPO_ROOT: /app
+      PROMPTOPS_DEMO_MODE: "true"
+      PROMPTOPS_DEMO_VIEWER_TOKEN: ${PROMPTOPS_DEMO_VIEWER_TOKEN:-promptops-viewer-demo-only}
+      PROMPTOPS_DEMO_MAINTAINER_TOKEN: ${PROMPTOPS_DEMO_MAINTAINER_TOKEN:-promptops-maintainer-demo-only}
+    ports:
+      - "18080:18080"
+    volumes:
+      - promptops-data:/data
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:18080/health', timeout=3)"
+      interval: 10s
+      timeout: 4s
+      retries: 10
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "15273:80"
+
+volumes:
+  promptops-data:
