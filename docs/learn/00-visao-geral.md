@@ -56,7 +56,8 @@ flowchart LR
 ## Porque é que a biblioteca RegressionGuard é usada
 
 O PromptOps não reimplementa a comparação emparelhada nem os gates. A biblioteca
-`regressionguard` (fixada na tag `v0.1.0`) fornece `compare`, `load_gates` e o registo de
+`regressionguard` (versão `v0.1.0`, fixada ao commit
+`eee0b114709fe18c17b3ac85016f04018a0d3655`) fornece `compare`, `load_gates` e o registo de
 avaliadores. O PromptOps constrói `RunRecord` a partir das suas execuções e deixa a biblioteca
 decidir. Isto torna a decisão reproduzível e separa a política (gates em YAML) do mecanismo.
 

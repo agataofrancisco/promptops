@@ -159,7 +159,7 @@ def _run_case(task: TaskDefinition, case: Case, version: VersionSpec, root: Path
             )
         )
     primary = [item for item in evaluations if not item.secondary]
-    passed = all(item.passed for item in primary)
+    passed = output.error is None and all(item.passed for item in primary)
     return CaseRecord(
         case_id=case.id,
         target=task.name,

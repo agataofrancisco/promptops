@@ -19,7 +19,7 @@ dependencies = [
     "pyyaml==6.0.3",
     "jsonschema==4.26.0",
     "numpy==2.5.5",
-    "regressionguard @ git+https://github.com/agataofrancisco/regressionguard@v0.1.0",
+    "regressionguard @ git+https://github.com/agataofrancisco/regressionguard@eee0b114709fe18c17b3ac85016f04018a0d3655",
 ]
 
 [project.optional-dependencies]
