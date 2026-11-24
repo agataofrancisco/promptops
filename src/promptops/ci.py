@@ -8,6 +8,7 @@ Sai com codigo 1 se algum ficheiro estiver bloqueado ou invalido.
 from __future__ import annotations
 
 import tempfile
+from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -129,11 +130,9 @@ def _evaluate(
     result.gates = [gate.model_dump(mode="json") for gate in report.gates]
     result.regressions = [
         {
-            "case_id": item.case_id,
-            "reasons": item.reasons,
-            "failed": item.failed_evaluators,
-            "baseline_output": item.baseline_output,
-            "candidate_output": item.candidate_output,
+            # CI output is visible in the GitHub summary; keep it to evaluator identifiers.
+            # Case IDs, free-form reasons and model outputs may contain customer data.
+            "failed": sorted(set(item.failed_evaluators)),
         }
         for item in report.regressions[:10]
     ]
@@ -189,14 +188,17 @@ def render_markdown(result: CheckResult) -> str:
                     f"{gate['threshold']} | {state} |"
                 )
         if item.regressions:
-            lines += ["", "Casos regredidos (exemplos):"]
-            for regression in item.regressions:
-                lines.append(
-                    f"- `{regression['case_id']}`: "
-                    f"{', '.join(regression['reasons']) or 'avaliador'}"
-                    f" (baseline: {regression['baseline_output']!r} -> candidato: "
-                    f"{regression['candidate_output']!r})"
-                )
+            failed_counts = Counter(
+                evaluator for regression in item.regressions for evaluator in regression["failed"]
+            )
+            lines += [
+                "",
+                f"{len(item.regressions)} exemplos de regressão; IDs, razões e saídas omitidos.",
+            ]
+            lines.extend(
+                f"- avaliador `{name}`: {count} caso(s)"
+                for name, count in sorted(failed_counts.items())
+            )
         if item.metrics:
             m = item.metrics
             lines += [
