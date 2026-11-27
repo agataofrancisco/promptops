@@ -35,9 +35,9 @@ os mecanismos de avaliação e de gate.
 | Medida | Resultado actual | Evidência necessária para resultado real |
 |---|---|---|
 | Casos no dataset de referência | 80 sintéticos | manter versão/hash e revisão humana dos rótulos |
-| Pass rate do baseline | TODO: confirmar na avaliação base executável | relatório de execução RegressionGuard |
-| Regressões bloqueadas numa versão má | TODO: executar exemplo de PR | resumo real de GitHub Actions |
-| Promoção bloqueada e promoção aceite | TODO: verificar fluxo completo | relatórios de avaliação e auditoria |
+| Pass rate do baseline (mock) | 1,000 em 80 casos (`ci-check` local, 2026-11-27) | repetir com provider real |
+| Regressões bloqueadas numa versão má | PR sem citações: 1,000 → 0,625, 30 falhas novas de citação, exit 1 (output real em `docs/learn/07`, corrido localmente) | resumo real de GitHub Actions |
+| Promoção bloqueada e promoção aceite | verificado no painel em 2026-11-27: v2 bloqueada, v3 promovida, rollback para v1, tudo na timeline de auditoria | — |
 | Precisão/custo/latência de modelo real | TODO: medir | provider real, orçamento aprovado e conjunto de avaliação adequado |
 | Decisão A/B com tráfego real | TODO: medir | consentimento, volume suficiente e regra de paragem pré-definida |
 
