@@ -7,7 +7,9 @@ injusta são recusadas.
 
 ## O que acontece num pull request
 
-O workflow `.github/workflows/promptops.yml` corre Ruff, a suite de verificações do projeto e o
+> Nota (2026-11-27): o ficheiro de workflow foi removido do repositório, porque o projecto não usa CI no GitHub. A descrição fica como referência de desenho; o ficheiro continua no histórico do Git. Os mesmos comandos correm localmente.
+
+O workflow `.github/workflows/promptops.yml` (removido) corria Ruff, a suite de verificações do projeto e o
 build do painel. Para um pull request, cria duas árvores temporárias com `git archive` a partir do
 SHA base e do SHA do PR. `promptops ci-check` percorre os YAML de prompts no head, ignora ficheiros
 inalterados e avalia alterações num SQLite temporário:

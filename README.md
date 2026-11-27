@@ -1,8 +1,8 @@
 # PromptOps
 
 **Prompts treated as software artefacts: immutable versions, environment aliases, offline
-evaluation on frozen datasets, non-regression gates, A/B tests with stable assignment, and a CI
-check that blocks a bad prompt in the pull request.**
+evaluation on frozen datasets, non-regression gates, A/B tests with stable assignment, and a
+pull-request check that blocks a bad prompt.**
 
 Changing a prompt is a deployment. PromptOps freezes each prompt version together with its
 template, typed variables, model and settings. It promotes a version to `production` only when the
@@ -20,8 +20,8 @@ The evaluation and gates use the
   other.
 - **Gated promotion.** "Evaluate and promote" runs the candidate on a frozen dataset, stores the
   evaluation, and moves `production` only if no critical gate fails. Rollback is instant and audited.
-- **Prompt CI.** A GitHub Actions job finds the prompt files changed in a pull request, evaluates
-  base against head, and fails the check on a regression. The summary deliberately leaves out case
+- **Pull-request gate.** `promptops ci-check` finds the prompt files changed between two checkouts,
+  evaluates base against head, and exits 1 on a regression, so any CI system can run it. The summary deliberately leaves out case
   IDs and model outputs, which could contain customer data.
 - **A/B testing done carefully:**
   - stable hash-based assignment, with idempotent exposures,
@@ -74,7 +74,7 @@ flowchart LR
 ## Tech stack
 
 Python 3.12 · FastAPI · SQLAlchemy + Alembic (SQLite / PostgreSQL) · Jinja2 sandbox · RegressionGuard ·
-numpy statistics · React + Vite · Nginx · pytest · Ruff · Docker Compose · GitHub Actions
+numpy statistics · React + Vite · Nginx · pytest · Ruff · Docker Compose
 
 ## Run it locally (no Docker, no API keys)
 
@@ -97,7 +97,7 @@ docker compose exec api python -m promptops.cli seed-demo
 The compose file ships public demo-only tokens (`promptops-maintainer-demo-only`). Override them for
 anything beyond local use.
 
-**The CI gate locally:**
+**The pull-request gate** (exits 1 on a regression):
 
 ```bash
 python -m promptops.cli ci-check --base-dir <base-checkout> --head-dir <pr-checkout> --summary-file summary.md
@@ -115,8 +115,6 @@ cd frontend && npm run build
 
 - **Mock provider:** synthetic data only, with no real model or traffic.
 - **Demo auth only:** bearer tokens, with no identity provider and no data-retention policy.
-- **Not run on GitHub:** the CI workflow was validated locally (YAML plus every step), not on
-  GitHub.
 
 ## Documentation
 
