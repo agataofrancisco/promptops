@@ -24,15 +24,15 @@
 
 ## 3. Gates, CI e painel
 
-- [ ] 3.1 Implementar a promoção condicionada a gates e o rollback com auditoria; verificar com testes de promoção bloqueada, aceite e rollback
-- [ ] 3.2 Criar o formato `prompts/*.yaml` e `.github/workflows/promptops.yml` (diff → versões candidatas → compare mock → check); verificar com um PR de exemplo mau bloqueado e um bom aprovado, documentados com output real
-- [ ] 3.3 Implementar o painel (editor com variáveis, diff de versões, matriz de resultados, custos/latências, vencedores ou aviso, rollback, timeline de versões); verificar no browser
+- [x] 3.1 Implementar a promoção condicionada a gates e o rollback com auditoria; verificar com testes de promoção bloqueada, aceite e rollback (`tests/test_promotion.py` 7 passed; confirmado também no painel em 2026-11-27)
+- [x] 3.2 Criar o formato `prompts/*.yaml` e `.github/workflows/promptops.yml` (diff → versões candidatas → compare mock → check); verificar com um PR de exemplo mau bloqueado e um bom aprovado, documentados com output real (output real de `promptops.cli ci-check` em `docs/learn/07-ci-de-prompts.md`: PR mau exit 1, PR bom exit 0; reproduzido por `tests/test_ci_check.py`)
+- [x] 3.3 Implementar o painel (editor com variáveis, diff de versões, matriz de resultados, custos/latências, vencedores ou aviso, rollback, timeline de versões); verificar no browser (2026-11-27, provider mock: v2 sem citações bloqueada por `no_new_citation_failures`, v3 promovida, rollback para v1, diff v1→v2, matriz offline v1/v2/v3 com custo/latência e timeline de auditoria)
 - [x] 3.4 Escrever `docs/learn/06` e `07` e documentar a integração opcional com Langfuse; verificar a consistência
 
 ## 4. Entrega
 
-- [ ] 4.1 Dockerfile, `docker-compose.yml` (marcado como não testado localmente) e CI (Ruff, pytest, experiência em mock, build do frontend); verificar a validade do workflow
-- [ ] 4.2 `README.md`, `docs/architecture.md`, `docs/decisions.md` e `docs/case-study.md`; verificar que os comandos correm
+- [x] 4.1 Dockerfile, `docker-compose.yml` (marcado como não testado localmente) e CI (Ruff, pytest, experiência em mock, build do frontend); verificar a validade do workflow (YAML válido; passos locais: ruff, pytest 96 passed, `ci-check`, `npm run build`; `docker compose config -q` OK. Pendente: `docker compose up --build` não executado, daemon Docker indisponível)
+- [x] 4.2 `README.md`, `docs/architecture.md`, `docs/decisions.md` e `docs/case-study.md`; verificar que os comandos correm (2026-11-27: `serve`, `seed-demo`, `npm run dev`, `ci-check`, pytest e ruff corridos; comandos `docker compose up/exec` pendentes de daemon Docker)
 - [x] 4.3 `docs/learn/08-perguntas-de-entrevista.md` (≥25); verificar a consistência com o código
 - [x] 4.4 Revisão de segurança independente; achados e limites documentados em `docs/security-review-independent.md`
 

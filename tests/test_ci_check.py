@@ -37,9 +37,12 @@ def test_pr_that_removes_citations_is_blocked(tmp_path, env):
     assert item.status == "blocked"
     failed = [g["name"] for g in item.gates if g["passed"] is False]
     assert "no_new_citation_failures" in failed
-    assert item.regressions and item.regressions[0]["case_id"].startswith("faq-")
+    # O output do CI fica no resumo do GitHub: só identificadores de avaliadores, sem case IDs.
+    assert item.regressions and item.regressions[0]["failed"]
+    assert all(set(r) == {"failed"} for r in item.regressions)
     markdown = render_markdown(result)
     assert "FALHOU" in markdown and "bloqueado" in markdown
+    assert "faq-" not in markdown
     assert "no_new_citation_failures" in markdown
 
 

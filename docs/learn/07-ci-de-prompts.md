@@ -44,3 +44,46 @@ Langfuse não deve substituir o dataset golden nem os gates offline: traces de p
 encontrar casos para revisão, mas os novos exemplos só devem entrar no dataset depois de removidos
 os dados pessoais, rotulados e aprovados. A aplicação atual continua funcional sem Langfuse,
 chaves ou rede externa.
+
+## Exemplos reais: PR mau bloqueado e PR bom aprovado
+
+Output real de `python -m promptops.cli ci-check` corrido localmente em 2026-11-27, com o mesmo
+`prompts/support_assistant.yaml` como base. Os testes `tests/test_ci_check.py` reproduzem os dois casos.
+
+**PR mau**: remove a linha "Cita sempre a fonte da FAQ com [FAQ:<fonte>] ...". Exit code `1`.
+
+```text
+| Gate | Severidade | Valor | Limite | Estado |
+|---|---|---|---|---|
+| no_new_schema_violations | critical | 0.0 | 0.0 | ok |
+| no_new_support_mismatches | critical | 0.0 | 0.0 | ok |
+| no_new_citation_failures | critical | 30.0 | 0.0 | FALHOU |
+| no_new_abstention_errors | critical | 0.0 | 0.0 | ok |
+| pass_rate_drop | warning | 0.375 | 0.02 | FALHOU |
+| latency_p95_increase | warning | -0.052174 | 0.25 | ok |
+| cost_per_case_increase | warning | -0.224932 | 0.25 | ok |
+
+10 exemplos de regressão; IDs, razões e saídas omitidos.
+- avaliador `support_citations`: 10 caso(s)
+
+Taxa de aprovacao: 1.0 -> 0.625 sobre 80 casos.
+```
+
+**PR bom**: muda "Es o assistente" para "Es, de forma breve, o assistente". Exit code `0`.
+
+```text
+| Gate | Severidade | Valor | Limite | Estado |
+|---|---|---|---|---|
+| no_new_schema_violations | critical | 0.0 | 0.0 | ok |
+| no_new_support_mismatches | critical | 0.0 | 0.0 | ok |
+| no_new_citation_failures | critical | 0.0 | 0.0 | ok |
+| no_new_abstention_errors | critical | 0.0 | 0.0 | ok |
+| pass_rate_drop | warning | 0.0 | 0.02 | ok |
+| latency_p95_increase | warning | 0.043478 | 0.25 | ok |
+| cost_per_case_increase | warning | 0.050452 | 0.25 | ok |
+
+Taxa de aprovacao: 1.0 -> 1.0 sobre 80 casos.
+```
+
+Os números são do provider **mock** (determinista, latência sintética, custo zero): mostram que os
+gates bloqueiam uma regressão de citações, não medem um modelo real.
