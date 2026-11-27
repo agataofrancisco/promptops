@@ -86,7 +86,8 @@ python -m promptops.cli serve --port 18080
 cd frontend && npm ci && npm run dev          # http://localhost:15273; paste the maintainer token
 ```
 
-**Docker:**
+**Docker** (verified on 2026-11-27: the API is healthy, and the Nginx dashboard on port 15273 answers `/` and
+`/health` with 200):
 
 ```bash
 docker compose up --build

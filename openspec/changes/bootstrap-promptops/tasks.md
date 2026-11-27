@@ -31,8 +31,8 @@
 
 ## 4. Entrega
 
-- [x] 4.1 Dockerfile, `docker-compose.yml` (marcado como não testado localmente) e CI (Ruff, pytest, experiência em mock, build do frontend); verificar a validade do workflow (YAML válido; passos locais: ruff, pytest 96 passed, `ci-check`, `npm run build`; `docker compose config -q` OK. Pendente: `docker compose up --build` não executado, daemon Docker indisponível)
-- [x] 4.2 `README.md`, `docs/architecture.md`, `docs/decisions.md` e `docs/case-study.md`; verificar que os comandos correm (2026-11-27: `serve`, `seed-demo`, `npm run dev`, `ci-check`, pytest e ruff corridos; comandos `docker compose up/exec` pendentes de daemon Docker)
+- [x] 4.1 Dockerfile, `docker-compose.yml` (marcado como não testado localmente) e CI (Ruff, pytest, experiência em mock, build do frontend); verificar a validade do workflow (YAML válido; passos locais: ruff, pytest 96 passed, `ci-check`, `npm run build`; `docker compose config -q` OK. `docker compose up --build --wait` OK em 2026-11-27: api healthy, `/health` 200, painel Nginx na porta 15273 com `/` e `/health` 200)
+- [x] 4.2 `README.md`, `docs/architecture.md`, `docs/decisions.md` e `docs/case-study.md`; verificar que os comandos correm (2026-11-27: `serve`, `seed-demo`, `npm run dev`, `ci-check`, pytest e ruff corridos; `docker compose up --build` verificado em 2026-11-27)
 - [x] 4.3 `docs/learn/08-perguntas-de-entrevista.md` (≥25); verificar a consistência com o código
 - [x] 4.4 Revisão de segurança independente; achados e limites documentados em `docs/security-review-independent.md`
 
